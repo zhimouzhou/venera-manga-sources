@@ -1,0 +1,120 @@
+{
+  "checkedAt": "2026-12-02T02:59:10.695Z",
+  "auditedSources": 52,
+  "report": [
+    {
+      "name": "MangaDex",
+      "comicId": "a422d570-fc82-439b-9905-81151eddd7e3",
+      "epId": "3838a56f-a85f-43f3-a2e5-740a374975f6",
+      "images": 9,
+      "downloaded": [
+        {
+          "status": 200,
+          "type": "image/jpeg",
+          "bytes": 53234,
+          "url": "https://cmdxd98sb0x3yprd.mangadex.network/data-saver/f814088d62e4078f0651927265f5674d/1-48120b06918ea8a098c646764121750cf0a5b12e388dbec0596454276071d2a4.jpg"
+        },
+        {
+          "status": 200,
+          "type": "image/jpeg",
+          "bytes": 142287,
+          "url": "https://cmdxd98sb0x3yprd.mangadex.network/data-saver/f814088d62e4078f0651927265f5674d/2-4ce4acdb116664b333bd4265f6b66ccca71c7ba76b280ef1fbeffcc2ac3cf2c7.jpg"
+        },
+        {
+          "status": 200,
+          "type": "image/jpeg",
+          "bytes": 133275,
+          "url": "https://cmdxd98sb0x3yprd.mangadex.network/data-saver/f814088d62e4078f0651927265f5674d/3-b47e4a3bf904964689d5fb9085bdfbce5dd39ccd098027abf0112a59ad2485a0.jpg"
+        },
+        {
+          "status": 200,
+          "type": "image/jpeg",
+          "bytes": 137865,
+          "url": "https://cmdxd98sb0x3yprd.mangadex.network/data-saver/f814088d62e4078f0651927265f5674d/4-eca3ed0f3e48efef504cd1bd792e7e3974999549bda95df9ed7fd4d0f96a26a1.jpg"
+        },
+        {
+          "status": 200,
+          "type": "image/jpeg",
+          "bytes": 107379,
+          "url": "https://cmdxd98sb0x3yprd.mangadex.network/data-saver/f814088d62e4078f0651927265f5674d/5-4561e3183c95b8b05f21efa3912e7fa0c341024fcb1fda83cdf517d5cb525792.jpg"
+        }
+      ]
+    },
+    {
+      "name": "ManWaBa",
+      "comicId": "94789",
+      "epId": "1361313",
+      "images": 60,
+      "downloaded": [
+        {
+          "status": 200,
+          "type": "image/jpeg",
+          "bytes": 213552,
+          "url": "https://tu.mhttu.cc/en_images/20255/94789/1361313/0.jpg"
+        },
+        {
+          "status": 200,
+          "type": "image/jpeg",
+          "bytes": 162336,
+          "url": "https://tu.mhttu.cc/en_images/20255/94789/1361313/1.jpg"
+        },
+        {
+          "status": 200,
+          "type": "image/jpeg",
+          "bytes": 175456,
+          "url": "https://tu.mhttu.cc/en_images/20255/94789/1361313/2.jpg"
+        },
+        {
+          "status": 200,
+          "type": "image/jpeg",
+          "bytes": 185008,
+          "url": "https://tu.mhttu.cc/en_images/20255/94789/1361313/3.jpg"
+        },
+        {
+          "status": 200,
+          "type": "image/jpeg",
+          "bytes": 104592,
+          "url": "https://tu.mhttu.cc/en_images/20255/94789/1361313/4.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Goda",
+      "comicId": "/manga/jianfaleishu-jiuzhongtii",
+      "epId": "10365@1268928",
+      "images": 21,
+      "downloaded": [
+        {
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 28732,
+          "url": "https://c-nd3-1.6wm.top/jianfaleishu/9f251/1647503274030001.jpg.c800x.webp"
+        },
+        {
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 142754,
+          "url": "https://c-nd3-1.6wm.top/jianfaleishu/9f251/1647503274590002.jpg.c800x.webp"
+        },
+        {
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 65762,
+          "url": "https://c-nd3-1.6wm.top/jianfaleishu/9f251/1647503276560003.jpg.c800x.webp"
+        },
+        {
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 128422,
+          "url": "https://c-nd3-1.6wm.top/jianfaleishu/9f251/1647503277700004.jpg.c800x.webp"
+        },
+        {
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 124826,
+          "url": "https://c-nd3-1.6wm.top/jianfaleishu/9f251/1647503279180005.jpg.c800x.webp"
+        }
+      ]
+    }
+  ]
+}

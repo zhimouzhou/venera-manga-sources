@@ -1,3 +1,110 @@
+/**
+ * 章节图片解码器 — 移植自 keiyoushi/extensions-source (PR #16898)
+ *
+ * /api/v2/chapter/getinfo 接口返回的图片列表是混淆后的字符串，而非普通数组。
+ * 此解码器将该字符串还原为原始 JSON 图片数组。
+ *
+ * 解码流程：去除 "J7r" 前缀 / "nQ" 后缀 → 按 "kD" 和 "W4s" 标记拆分为 3 段
+ * → 重新排序为 段3+段1+段2 → 每隔一个 7 字符块反转 → 将自定义字母表映射回
+ * 标准 base64url → base64 解码 → UTF-8 JSON。
+ */
+const STD = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+const CUSTOM = "_-9876543210abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const DECODE_PREFIX = "J7r";
+const DECODE_MARKER1 = "kD";
+const DECODE_MARKER2 = "W4s";
+const DECODE_SUFFIX = "nQ";
+const DECODE_GROUP = 7;
+
+// 预计算的查找表：自定义字母表字符码 → 标准 base64url 字符码（-1 表示无效）
+const DECODE_TABLE = new Array(128).fill(-1);
+for (let i = 0; i < CUSTOM.length; i++) {
+    DECODE_TABLE[CUSTOM.charCodeAt(i)] = STD.charCodeAt(i);
+}
+
+function decodeChapterImages(input) {
+    if (typeof input !== "string" || !input.startsWith(DECODE_PREFIX) || !input.endsWith(DECODE_SUFFIX)) {
+        throw "未知的章节数据格式";
+    }
+    const body = input.substring(DECODE_PREFIX.length, input.length - DECODE_SUFFIX.length);
+    const payloadLen = body.length - DECODE_MARKER1.length - DECODE_MARKER2.length;
+    if (payloadLen <= 0) {
+        throw "未知的章节数据格式";
+    }
+
+    const aLen = Math.floor(payloadLen / 3);
+    const bLen = Math.floor((payloadLen - aLen) / 2);
+    const cLen = payloadLen - aLen - bLen;
+
+    const part1 = body.substring(0, bLen);
+    const marker1 = body.substring(bLen, bLen + DECODE_MARKER1.length);
+    const part2 = body.substring(bLen + DECODE_MARKER1.length, bLen + DECODE_MARKER1.length + cLen);
+    const marker2 = body.substring(bLen + DECODE_MARKER1.length + cLen, bLen + DECODE_MARKER1.length + cLen + DECODE_MARKER2.length);
+    const part3 = body.substring(bLen + DECODE_MARKER1.length + cLen + DECODE_MARKER2.length);
+
+    if (marker1 !== DECODE_MARKER1 || marker2 !== DECODE_MARKER2 || part3.length !== aLen) {
+        throw "未知的章节数据格式";
+    }
+
+    // 重新排序：段3 + 段1 + 段2
+    const reordered = part3 + part1 + part2;
+
+    // 去锯齿：每隔一个 GROUP 长度的块做反转
+    let unzigzagged = "";
+    for (let i = 0, block = 0; i < reordered.length; i += DECODE_GROUP, block++) {
+        const chunk = reordered.substring(i, Math.min(i + DECODE_GROUP, reordered.length));
+        unzigzagged += (block % 2 === 1) ? chunk.split('').reverse().join('') : chunk;
+    }
+
+    // 将自定义字母表映射为标准 base64url
+    let standard = "";
+    for (let i = 0; i < unzigzagged.length; i++) {
+        const code = unzigzagged.charCodeAt(i);
+        const mapped = code < DECODE_TABLE.length ? DECODE_TABLE[code] : -1;
+        if (mapped < 0) {
+            throw "无效的章节数据字符";
+        }
+        standard += String.fromCharCode(mapped);
+    }
+
+    // Base64 解码（纯 JS 实现，venera 运行时不支持 atob）。先将 base64url 转为标准 base64。
+    const standardBase64 = standard.replace(/-/g, '+').replace(/_/g, '/');
+    const json = decodeBase64(standardBase64);
+    return JSON.parse(json);
+}
+
+/**
+ * 纯 JavaScript base64 解码器（venera 运行时缺少 atob）。
+ * 将 base64 解码为字节字符，供 JSON 解析使用。
+ */
+function decodeBase64(str) {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    str = str.replace(/=+$/, "");
+
+    let result = "";
+    let i = 0;
+    while (i < str.length) {
+        const enc1 = chars.indexOf(str.charAt(i));
+        const enc2 = chars.indexOf(str.charAt(i + 1));
+        const enc3 = str.charAt(i + 2) ? chars.indexOf(str.charAt(i + 2)) : -1;
+        const enc4 = str.charAt(i + 3) ? chars.indexOf(str.charAt(i + 3)) : -1;
+
+        if (enc1 < 0 || enc2 < 0) {
+            throw "Invalid base64 character";
+        }
+
+        result += String.fromCharCode((enc1 << 2) | (enc2 >> 4));
+        if (enc3 >= 0) {
+            result += String.fromCharCode(((enc2 & 15) << 4) | (enc3 >> 2));
+        }
+        if (enc4 >= 0) {
+            result += String.fromCharCode(((enc3 & 3) << 6) | enc4);
+        }
+
+        i += 4;
+    }
+    return result;
+}
 /** @type {import('./_venera_.js')} */
 class Goda extends ComicSource {
   // Note: The fields which are marked as [Optional] should be removed if not used
@@ -8,12 +115,12 @@ class Goda extends ComicSource {
   // unique id of the source
   key = "goda"
 
-  version = "1.0.1"
+  version = "1.2.1"
 
   minAppVersion = "1.4.0"
 
   // update url
-  url = "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/goda.js"
+  url = "https://raw.githubusercontent.com/zhimouzhou/venera-manga-sources/main/sources/goda.js"
 
   settings = {
     domains: {
@@ -24,12 +131,12 @@ class Goda extends ComicSource {
     api: {
       title: "API域名",
       type: "input",
-      default: "api-get-v3.mgsearcher.com"
+      default: "v2.apikk.top"
     },
     image: {
       title: "图片域名",
       type: "input",
-      default: "t40-1-4.g-mh.online"
+      default: "c-nd3-1.6wm.top"
     }
   }
 
@@ -38,11 +145,13 @@ class Goda extends ComicSource {
   }
 
   get apiUrl() {
-    return `https://${this.loadSetting("api")}/api`;
+    const domain = this.loadSetting("api");
+    return `https://${domain === "api-get-v3.mgsearcher.com" ? "v2.apikk.top" : domain}/api/v2`;
   }
 
   get imageUrl() {
-    return `https://${this.loadSetting("image")}`;
+    const domain = this.loadSetting("image");
+    return `https://${domain === "t40-1-4.g-mh.online" ? "c-nd3-1.6wm.top" : domain}`;
   }
 
   get headers() {
@@ -369,7 +478,10 @@ class Goda extends ComicSource {
       }
       const jsonData = JSON.parse(res.body);
       const images = [];
-      for (let i of jsonData["data"]["info"]["images"]["images"]) {
+      const raw = jsonData?.data?.info?.images?.images;
+      const imageList = typeof raw === "string" ? decodeChapterImages(raw) : raw;
+      if (!Array.isArray(imageList)) throw "章节图片数据为空";
+      for (let i of imageList) {
         images.push(this.imageUrl + i["url"]);
       }
       return { images };

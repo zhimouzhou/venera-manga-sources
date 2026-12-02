@@ -51,6 +51,10 @@ https://purge.jsdelivr.net/gh/zhimouzhou/venera-manga-sources@main/all_index.jso
 
 ## Latest Verification
 
+- 2026-12-02: MangaDex fixed to use the at-home image server and MangaDex Referer; GoDa updated to the v2 API and upstream image decoder, including migration of the old default API/image settings. Both fixed sources and ManWaBa passed chapter loading and five concurrent image downloads (15 images total). See `download_report.json`.
+- Audited all 28 previously importable entries for endpoint reachability; this does not verify every source's search/details/reading flow. Two self-hosted sources require user server settings. See `endpoint_report.json` for the original observations, including access restrictions and API root responses that do not establish source failure.
+- Removed 海猫吧 (DNS failure), 漫画园漫画 (redirects to a VPN site), and 漫画1234 (domain-sale parking page) from imports. Mangabz returns HTTP 521 and is now experimental. Stable import contains 21 entries; full import contains 25.
+- These are Node-based checks; Venera/EZVenera in-app verification remains outstanding.
 - 野蛮漫画: ready. Image API pagination now continues by actual returned image count until an empty page, reported total, or safety limit; use the raw `all_index.json` URL first if jsDelivr still serves the old 10-page version.
 - MYCOMIC: disabled. The home page, `/cn/comics`, and candidate search URLs returned Cloudflare 403 / Just a moment.
 - 如漫画: experimental. POST `/s`, details, chapters, and `__c0rst96` image decoding work locally; Venera reported certificate mismatch, so this source now uses HTTP-first fallback and is excluded from stable import until confirmed in-app.
@@ -70,6 +74,8 @@ https://purge.jsdelivr.net/gh/zhimouzhou/venera-manga-sources@main/all_index.jso
 node tools/build_index.js
 node tools/check_sources.js
 node tools/test_image_downloads.js
+node tools/test_source_regressions.js
+node tools/test_source_endpoints.js
 ```
 
 Generated files:

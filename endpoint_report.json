@@ -1,0 +1,268 @@
+{
+  "checkedAt": "2026-12-02T02:56:54.446Z",
+  "scope": "Endpoint reachability, not end-to-end verification",
+  "report": [
+    {
+      "name": "如漫画",
+      "key": "rumanhua2",
+      "url": "http://www.rumanhua2.com/",
+      "finalUrl": "http://www.rumanhua2.com/",
+      "status": 200,
+      "bytes": 41867,
+      "challenge": false,
+      "title": "如漫画 - 好看的热门漫画_最新最全漫画_免费观看"
+    },
+    {
+      "name": "读漫屋",
+      "key": "dumanwu1",
+      "url": "http://www.dumanwu1.com/",
+      "finalUrl": "http://www.dumanwu1.com/",
+      "status": 200,
+      "bytes": 26412,
+      "challenge": false,
+      "title": "读漫屋 - 好看的热门漫画_最新最全漫画_免费观看"
+    },
+    {
+      "name": "动漫屋",
+      "key": "dm5",
+      "url": "http://m.dm5.com",
+      "finalUrl": "https://m.dm5.com/",
+      "status": 200,
+      "bytes": 111594,
+      "challenge": false,
+      "title": "动漫屋_在线漫画_为看漫画的人而生"
+    },
+    {
+      "name": "极速漫画",
+      "key": "one_kkk",
+      "url": "http://m.1kkk.com",
+      "finalUrl": "https://m.1kkk.com/",
+      "status": 200,
+      "bytes": 107459,
+      "challenge": false,
+      "title": "极速漫画_在线漫画_为看漫画的人而生"
+    },
+    {
+      "name": "733动漫",
+      "key": "733_2",
+      "url": "https://www.733.so",
+      "finalUrl": "https://www.733.so/",
+      "status": 403,
+      "bytes": 5433,
+      "challenge": true,
+      "title": "Just a moment..."
+    },
+    {
+      "name": "Mangabz",
+      "key": "mangabz",
+      "url": "https://www.mangabz.com",
+      "finalUrl": "https://www.mangabz.com/",
+      "status": 521,
+      "bytes": 7010,
+      "challenge": false,
+      "title": "mangabz.com | 521: Web server is down"
+    },
+    {
+      "name": "海猫吧",
+      "key": "source_43",
+      "url": "http://www.haimaoba.com",
+      "error": "fetch failed",
+      "cause": "getaddrinfo ENOTFOUND www.haimaoba.com"
+    },
+    {
+      "name": "漫画园漫画",
+      "key": "source_54",
+      "url": "https://m.magayuan.com",
+      "finalUrl": "https://m.magayuan.com/vpn/en/",
+      "status": 200,
+      "bytes": 105639,
+      "challenge": true,
+      "title": "GreatFireVPN - Bypass Censorship in China, Russia, Iran, India"
+    },
+    {
+      "name": "拷贝漫画",
+      "key": "copy_manga",
+      "url": "https://api.copy2000.online",
+      "finalUrl": "https://api.copy2000.online/",
+      "status": 404,
+      "bytes": 2210,
+      "challenge": false,
+      "title": "服務器升級中"
+    },
+    {
+      "name": "Komiic",
+      "key": "Komiic",
+      "url": "https://komiic.com",
+      "finalUrl": "https://komiic.com/",
+      "status": 200,
+      "bytes": 4654,
+      "challenge": false,
+      "title": "Komiic"
+    },
+    {
+      "name": "包子漫画",
+      "key": "baozi",
+      "url": "https://cn.baozimh.com",
+      "finalUrl": "https://cn.baozimh.com/",
+      "status": 403,
+      "bytes": 90,
+      "challenge": false
+    },
+    {
+      "name": "MangaDex",
+      "key": "manga_dex",
+      "url": "https://api.mangadex.org/manga?limit=1",
+      "finalUrl": "https://api.mangadex.org/manga?limit=1",
+      "status": 403,
+      "bytes": 44,
+      "challenge": false
+    },
+    {
+      "name": "爱看漫",
+      "key": "ikmmh",
+      "url": "https://www.ikmmh.com",
+      "finalUrl": "https://www.ikmmh.com/",
+      "status": 403,
+      "bytes": 408,
+      "challenge": false,
+      "title": "403 Forbidden"
+    },
+    {
+      "name": "少年ジャンプ＋",
+      "key": "shonen_jump_plus",
+      "url": "https://shonenjumpplus.com",
+      "finalUrl": "https://shonenjumpplus.com/",
+      "status": 200,
+      "bytes": 251356,
+      "challenge": true,
+      "title": "少年ジャンプ＋｜人気オリジナル連載が全話無料！の最強WEBマンガ誌"
+    },
+    {
+      "name": "comick",
+      "key": "comick",
+      "url": "https://comick.art/home",
+      "finalUrl": "https://comick.art/home",
+      "status": 200,
+      "bytes": 724376,
+      "challenge": false,
+      "title": "ComicK - HOME"
+    },
+    {
+      "name": "优酷漫画",
+      "key": "ykmh",
+      "url": "https://www.ykmh.net",
+      "finalUrl": "https://www.ykmh.net/",
+      "status": 200,
+      "bytes": 87039,
+      "challenge": false,
+      "title": "漫画堆,漫画呗,漫画袋,日本漫画大全,日本漫画,无修漫画,在线日本漫画        - 优酷漫画"
+    },
+    {
+      "name": "再漫画",
+      "key": "zaimanhua",
+      "url": "https://v4api.zaimanhua.com/app/v1/comic/update/list/0/1",
+      "finalUrl": "https://v4api.zaimanhua.com/app/v1/comic/update/list/0/1",
+      "status": 200,
+      "bytes": 8504,
+      "challenge": false
+    },
+    {
+      "name": "漫画柜",
+      "key": "ManHuaGui",
+      "url": "https://www.manhuagui.com",
+      "finalUrl": "https://www.manhuagui.com/",
+      "status": 200,
+      "bytes": 162773,
+      "challenge": false,
+      "title": "在线看漫画_飒漫乐画_妃夕妍雪 - 看漫画"
+    },
+    {
+      "name": "漫蛙吧",
+      "key": "manwaba",
+      "url": "https://www.mhtmh.org",
+      "finalUrl": "https://manwauu.cc/",
+      "status": 200,
+      "bytes": 78046,
+      "challenge": false,
+      "title": "漫蛙漫画(网页入口)_漫蛙MANWA官网版"
+    },
+    {
+      "name": "Lanraragi",
+      "key": "lanraragi",
+      "skipped": "Requires a user-configured server"
+    },
+    {
+      "name": "Komga",
+      "key": "komga",
+      "skipped": "Requires a user-configured server"
+    },
+    {
+      "name": "カドコミ",
+      "key": "comic_walker",
+      "url": "https://mobileapp.comic-walker.com",
+      "finalUrl": "https://mobileapp.comic-walker.com/",
+      "status": 403,
+      "bytes": 0,
+      "challenge": false
+    },
+    {
+      "name": "漫画1234",
+      "key": "mh1234",
+      "url": "https://b.amh1234.com",
+      "finalUrl": "https://b.amh1234.com/",
+      "status": 200,
+      "bytes": 990,
+      "challenge": false,
+      "title": "amh1234.com"
+    },
+    {
+      "name": "CCC追漫台",
+      "key": "ccc",
+      "url": "https://api.creative-comic.tw/book?page=1&rows_per_page=1&class=2",
+      "finalUrl": "https://api.creative-comic.tw/book?page=1&rows_per_page=1&class=2",
+      "status": 500,
+      "bytes": 54,
+      "challenge": false
+    },
+    {
+      "name": "GoDa漫画",
+      "key": "goda",
+      "url": "https://godamh.com",
+      "finalUrl": "https://godamh.com/",
+      "status": 200,
+      "bytes": 81678,
+      "challenge": false,
+      "title": "首頁-G站漫畫"
+    },
+    {
+      "name": "漫画人",
+      "key": "manhuaren",
+      "url": "https://www.manhuaren.com",
+      "finalUrl": "https://www.manhuaren.com/",
+      "status": 200,
+      "bytes": 12284,
+      "challenge": false,
+      "title": "漫画人 - 为爱漫画的人而生"
+    },
+    {
+      "name": "jcomic.net",
+      "key": "jcomic",
+      "url": "https://jcomic.net",
+      "finalUrl": "https://jcomic.net/",
+      "status": 200,
+      "bytes": 20344,
+      "challenge": false,
+      "title": "JComic"
+    },
+    {
+      "name": "野蛮漫画",
+      "key": "yemancomic",
+      "url": "https://yemancomic.com",
+      "finalUrl": "https://yemancomic.com/",
+      "status": 200,
+      "bytes": 280529,
+      "challenge": false,
+      "title": "野蛮-您的漫画宝藏库-免费在线漫画平台"
+    }
+  ]
+}

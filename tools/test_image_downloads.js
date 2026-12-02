@@ -59,7 +59,7 @@ class DataObject {
   }
 }
 
-function loadSource(fileName) {
+function loadSource(fileName, overrides = {}) {
   const fullPath = path.join(sourcesDir, fileName);
   const source = fs.readFileSync(fullPath, "utf8");
   const className = source.match(/class\s+(\w+)\s+extends\s+ComicSource/)?.[1];
@@ -88,6 +88,7 @@ function loadSource(fileName) {
     fetch,
     log: () => {},
     setTimeout,
+    ...overrides,
   };
   vm.createContext(context);
   new vm.Script(`${source}\nglobalThis.__Source = ${className};`, { filename: fileName }).runInContext(context);
@@ -107,7 +108,7 @@ function firstChapterId(chapters) {
 
 async function mangaDexCase() {
   const source = loadSource("manga_dex.js");
-  source.__settings.image_quality = "Data Saver";
+  source.__settings.image_quality = "Compressed";
   const feed = await fetch("https://api.mangadex.org/chapter?limit=10&translatedLanguage[]=en&order[readableAt]=desc", {
     signal: timeoutSignal(30000),
   }).then(res => res.json());
@@ -239,19 +240,28 @@ async function main() {
   const report = [];
   for (const [name, createCase] of cases) {
     console.log(`Testing ${name}...`);
-    const { source, comicId, epId, result } = await createCase();
-    assert(Array.isArray(result?.images) && result.images.length > 0, `${name}: loadEp returned no images`);
-    assert(result.images.every(image => typeof image === "string"), `${name}: loadEp images must remain string[]`);
-    const images = result.images.slice(0, 5);
-    assert(images.length >= 5, `${name}: fewer than 5 images available for concurrency test`);
-    const downloaded = await Promise.all(images.map(url => downloadImage(name, source, comicId, epId, url)));
-    report.push({ name, comicId, epId, images: result.images.length, downloaded });
+    try {
+      const { source, comicId, epId, result } = await createCase();
+      assert(Array.isArray(result?.images) && result.images.length > 0, `${name}: loadEp returned no images`);
+      assert(result.images.every(image => typeof image === "string"), `${name}: loadEp images must remain string[]`);
+      const images = result.images.slice(0, 5);
+      assert(images.length >= 5, `${name}: fewer than 5 images available for concurrency test`);
+      const downloaded = await Promise.all(images.map(url => downloadImage(name, source, comicId, epId, url)));
+      report.push({ name, comicId, epId, images: result.images.length, downloaded });
+    } catch (error) {
+      report.push({ name, error: error.message || String(error), cause: error.cause?.message });
+      process.exitCode = 1;
+    }
   }
-  console.log(JSON.stringify({ auditedSources: files.length, report }, null, 2));
+  const result = { checkedAt: new Date().toISOString(), auditedSources: files.length, report };
+  fs.writeFileSync(path.join(root, "download_report.json"), JSON.stringify(result, null, 2) + "\n");
+  console.log(JSON.stringify(result, null, 2));
 }
 
-main().catch(error => {
+if (require.main === module) main().catch(error => {
   console.error(error.stack || error);
   if (error.cause) console.error(error.cause);
   process.exit(1);
 });
+
+module.exports = { loadSource, Network, timeoutSignal, downloadImage };
