@@ -8,12 +8,12 @@ class MangaDex extends ComicSource {
     // unique id of the source
     key = "manga_dex"
 
-    version = "1.1.2"
+    version = "1.1.3"
 
     minAppVersion = "1.6.0"
 
     // update url
-    url = "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/manga_dex.js"
+    url = "https://raw.githubusercontent.com/zhimouzhou/venera-manga-sources/main/sources/manga_dex.js"
 
     comicsPerPage = 20
 
@@ -531,7 +531,7 @@ class MangaDex extends ComicSource {
     }
 
     getImageLoadingConfig(url, comicId, epId) {
-      let siteBase = url || "";
+      let siteBase = "https://mangadex.org";
       for (let key of ["baseUrl", "apiUrl", "api"]) {
         try {
           let value = this[key];
@@ -669,15 +669,19 @@ class MangaDex extends ComicSource {
                 throw new Error("Network response was not ok")
             }
             let data = await res.json()
+            if (data.result !== "ok" || !data.baseUrl || !data.chapter?.hash) {
+                throw new Error("MangaDex returned no image server")
+            }
+            const imageBase = data.baseUrl.replace(/\/$/, "")
             let images = []
             let image_quality = this.loadSetting('image_quality')
             if (image_quality == "Original"){
                 for (let image of data['chapter']['data']) {
-                    images.push(`https://uploads.mangadex.org/data/${data['chapter']['hash']}/${image}`)
+                    images.push(`${imageBase}/data/${data['chapter']['hash']}/${image}`)
                 }          
             }else{
                 for (let image of data['chapter']['dataSaver']) {
-                    images.push(`https://uploads.mangadex.org/data-saver/${data['chapter']['hash']}/${image}`)
+                    images.push(`${imageBase}/data-saver/${data['chapter']['hash']}/${image}`)
                 }
             }
             return {

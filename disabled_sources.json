@@ -873,6 +873,15 @@
     "lastChecked": "2026-06-02"
   },
   {
+    "name": "海猫吧",
+    "url": "http://www.haimaoba.com",
+    "status": "disabled",
+    "category": "normal",
+    "reason": "DNS ENOTFOUND：www.haimaoba.com 无法解析。",
+    "finalUrl": "https://www.haimaoba.com/",
+    "lastChecked": "2026-12-02"
+  },
+  {
     "name": "看妹子漫画",
     "url": "https://www.kanmeizi.cc",
     "status": "disabled",
@@ -1024,6 +1033,15 @@
     "reason": "返回空壳 HTML 或未发现漫画站结构。",
     "finalUrl": "https://m.acgcd.com/",
     "lastChecked": "2026-06-02"
+  },
+  {
+    "name": "漫画园漫画",
+    "url": "https://m.magayuan.com",
+    "status": "disabled",
+    "category": "normal",
+    "reason": "原漫画域名已跳转到 GreatFireVPN 网站，不再提供漫画。",
+    "finalUrl": "https://m.magayuan.com/",
+    "lastChecked": "2026-12-02"
   },
   {
     "name": "梦游漫画（H漫）",
@@ -1492,6 +1510,15 @@
     "reason": "用户要求删除成人源，已从所有可导入索引移除。",
     "finalUrl": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/hitomi.js",
     "lastChecked": "2026-06-02"
+  },
+  {
+    "name": "漫画1234",
+    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/mh1234.js",
+    "status": "disabled",
+    "category": "official",
+    "reason": "默认域名 b.amh1234.com 返回域名出售停放页，未发现可靠替代域名。",
+    "finalUrl": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/mh1234.js",
+    "lastChecked": "2026-12-02"
   },
   {
     "name": "18漫画",

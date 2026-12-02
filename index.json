@@ -14,13 +14,6 @@
     "description": "已适配 1kkk/DM5 系移动端：搜索、详情、章节、packed JS 图片解析。"
   },
   {
-    "name": "Mangabz",
-    "key": "mangabz",
-    "version": "0.2.0",
-    "fileName": "sources/mangabz.js",
-    "description": "已适配 Mangabz：search?title 搜索、详情、章节、packed JS 图片解析。"
-  },
-  {
     "name": "拷贝漫画",
     "key": "copy_manga",
     "version": "1.4.2",
@@ -44,9 +37,9 @@
   {
     "name": "MangaDex",
     "key": "manga_dex",
-    "version": "1.1.2",
+    "version": "1.1.3",
     "fileName": "sources/manga_dex.js",
-    "description": "Account feature is not supported yet."
+    "description": "MangaDex：使用 at-home 返回的图片服务器及正确的图片 Referer。"
   },
   {
     "name": "爱看漫",
@@ -119,13 +112,6 @@
     "description": "カドコミ：官方 venera-configs 配置。"
   },
   {
-    "name": "漫画1234",
-    "key": "mh1234",
-    "version": "1.0.1",
-    "fileName": "sources/mh1234.js",
-    "description": "漫画1234：官方 venera-configs 配置。"
-  },
-  {
     "name": "CCC追漫台",
     "key": "ccc",
     "version": "1.0.1",
@@ -135,9 +121,9 @@
   {
     "name": "GoDa漫画",
     "key": "goda",
-    "version": "1.0.1",
+    "version": "1.2.1",
     "fileName": "sources/goda.js",
-    "description": "GoDa漫画：官方 venera-configs 配置。"
+    "description": "GoDa漫画：更新 v2 API、图片域名及混淆图片列表解码。"
   },
   {
     "name": "漫画人",
